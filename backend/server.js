@@ -8,9 +8,15 @@ const cookieParser = require('cookie-parser');
 
 const app = express();
 
+// Allowed frontend origins
+const allowedOrigins = [
+    'http://localhost:5173',
+    'https://college-management-system-kewk.netlify.app'
+];
+
 // Middleware
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: allowedOrigins,
     credentials: true
 }));
 
@@ -23,6 +29,7 @@ const facultyRoutes = require('./routes/facultyRoutes');
 const courseRoutes = require('./routes/courseRoutes');
 const departmentRoutes = require('./routes/departmentRoutes');
 const authRoutes = require('./routes/authRoutes');
+
 const verifyToken = require('./middleware/authMiddleware');
 
 // Authentication API
@@ -39,13 +46,16 @@ app.get('/', (req, res) => {
     res.send('College Management API is running!');
 });
 
+// Server port (Render assigns this automatically)
+const PORT = process.env.PORT || 3000;
+
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URL)
     .then(() => {
         console.log('Connected to MongoDB');
 
-        app.listen(3000, () => {
-            console.log('Server running on port 3000');
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
         });
     })
     .catch((error) => {
