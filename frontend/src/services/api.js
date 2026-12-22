@@ -1,5 +1,5 @@
 
-const BASE_URL = 'http://localhost:3000/api';
+const BASE_URL = 'https://college-management-system-a9rj.onrender.com/api';
 
 // Common API request
 const apiRequest = async (url, options = {}) => {
@@ -35,15 +35,17 @@ export const loginUser = (data) => {
     });
 };
 
+
 // Register
 export const registerUser = async (data) => {
 
     const response = await fetch(`${BASE_URL}/auth/register`, {
         method: 'POST',
+        credentials: 'include',
         body: data
     });
 
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
         throw new Error(result.message || 'Registration failed');
@@ -51,7 +53,6 @@ export const registerUser = async (data) => {
 
     return result;
 };
-
 // Check currently logged-in user
 export const getCurrentUser = () => {
     return apiRequest('auth/me');
