@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+
+.env
+.env.*
+!.env.example
+
+dist/
+**/dist/
+
+backend/uploads/profiles/*
+!backend/uploads/profiles/.gitkeep
+
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
